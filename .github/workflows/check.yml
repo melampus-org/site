@@ -1,0 +1,17 @@
+name: Check the site
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # The repository is public, so a plain fetch works. No key and no outside action is used.
+      - run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+      - run: node --test

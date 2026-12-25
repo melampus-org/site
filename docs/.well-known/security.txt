@@ -1,0 +1,5 @@
+# Found a security problem? Thank you. Please report it privately here.
+Contact: https://github.com/melampus-org/site/security/advisories/new
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: vi, en
+Canonical: https://melampus.dev/.well-known/security.txt
