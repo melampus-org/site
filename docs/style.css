@@ -10,7 +10,8 @@ body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; bac
 header, main > *, footer { padding-inline: max(20px, calc(50vw - 560px)); }
 a { color: var(--lamp); text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 6px; }
-header { display: flex; align-items: center; min-height: 64px; background: var(--deep); font-weight: 800; }
+header { display: flex; align-items: center; justify-content: space-between; min-height: 64px; background: var(--deep); font-weight: 800; }
+header a { padding: 12px 0; font-weight: 400; }
 h1, h2, p { margin: 0; } h1, h2 { font-weight: 800; line-height: 1.15; text-wrap: balance; word-spacing: .06em; }
 h1 { font-size: clamp(36px, 6vw, 60px); letter-spacing: -.015em; } h2 { font-size: clamp(24px, 3.2vw, 32px); }
 
@@ -31,7 +32,6 @@ h1 { font-size: clamp(36px, 6vw, 60px); letter-spacing: -.015em; } h2 { font-siz
 
 .parts { display: grid; gap: 32px; padding-block: 56px; background: var(--deep); font-size: 21px; line-height: 1.5; }
 .parts p { padding-top: 16px; border-top: 2px solid var(--off); }
-.english { padding-block: 56px 64px; } .english p { max-width: 36em; margin-top: 14px; color: var(--soft); }
 .lost { padding-block: 72px; flex: 1; } .lost p { margin-top: 16px; }
 footer { margin-top: auto; padding-block: 28px 36px; background: var(--deep); color: var(--soft); font-size: 15px; } footer p + p { margin-top: 6px; }
 
