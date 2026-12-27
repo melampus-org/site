@@ -20,7 +20,7 @@ test('every page is locked to our own files', () => {
   }
 });
 test('every file a page points to exists', () => {
-  for (const f of pages) for (const [, path] of read(f).matchAll(/(?:src|href)="\/([^"#]*)"/g)) assert.ok(files.includes(path || 'index.html'), `${f}: /${path}`);
+  for (const f of pages) for (const [, path] of read(f).matchAll(/(?:src|href)="\/([^"#]*)"/g)) assert.ok(files.includes(path.replace(/^$|(?<=\/)$/, 'index.html')), `${f}: /${path}`);
   for (const [, path] of read('style.css').matchAll(/url\(([^)]+)\)/g)) assert.ok(files.includes(path), path);
 });
 test('scripts store nothing and send nothing', () => {
@@ -40,4 +40,15 @@ test('the address and the security contact are right', () => {
 test('a first visit stays under 150 KB', () => {
   const size = files.filter((f) => !/\.(png|txt)$|404|CNAME|nojekyll/.test(f)).reduce((n, f) => n + fs.statSync(new URL(f, docs)).size, 0);
   assert.ok(size < 150_000, `${size} bytes`);
+});
+test('Vietnamese and English pages point to each other and match', () => {
+  const both = { vi: read('index.html'), en: read('en/index.html') };
+  for (const [lang, html] of Object.entries(both)) {
+    assert.ok(html.includes(`<html lang="${lang}">`), lang);
+    for (const link of ['hreflang="vi" href="https://melampus.dev/"', 'hreflang="en" href="https://melampus.dev/en/"', 'hreflang="x-default" href="https://melampus.dev/en/"']) assert.ok(html.includes(link), `${lang}: ${link}`);
+  }
+  assert.ok(both.vi.includes('<a href="/en/"') && both.en.includes('<a href="/"'), 'a link to the other language');
+  const shape = (html) => [...html.matchAll(/<(\w+)/g)].map(([, tag]) => tag).join(' ');
+  assert.equal(shape(both.vi), shape(both.en), 'a part exists in one language only');
+  assert.doesNotMatch(both.en.replace('Tiếng Việt', ''), /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i, 'Vietnamese left on the English page');
 });
