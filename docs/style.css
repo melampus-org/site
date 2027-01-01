@@ -42,6 +42,15 @@ footer { margin-top: auto; padding-block: 28px 36px; background: var(--deep); co
   .reuse { grid-template-columns: repeat(2, 1fr); } .reuse h2 { grid-column: 1 / -1; }
 }
 
+/* Videos: the newest one, the list, and a page for each */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kicker { color: var(--soft); font-size: 16px; }
+.newest { display: grid; gap: 28px; padding-block: 56px; background: var(--deep); align-items: center; }
+.newest h2 { font-size: clamp(28px, 4vw, 42px); } .newest h2 { margin-block: 8px 12px; }
+.newest h2 a { text-decoration: none; color: var(--ink); }
+
+ .newest h2 a:hover { color: var(--lamp); }
+
 .accounts { padding-block: 48px; background: var(--deep); } .accounts ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .accounts li a { display: block; padding: 12px 20px; border-radius: 99px; border: 1px solid var(--off); text-decoration: none; font-weight: 800; }
 .accounts p { margin-top: 12px; max-width: 62ch; }
@@ -50,3 +59,23 @@ footer { margin-top: auto; padding-block: 28px 36px; background: var(--deep); co
 .soon svg { flex: none; width: 26px; overflow: visible; --glass: #5a2230; --edge: #8a4552; --wire: #a5606c; --glow: 0; }
 .soon + .parts { background: none; } .soon + .parts + .reuse { background: var(--deep); }
 
+.watch { display: grid; gap: 32px; padding-block: 32px 56px; align-items: center; background: radial-gradient(90% 70% at 50% 34%, #6d2130, var(--bg) 78%); }
+.watch h1 { font-size: clamp(30px, 4.6vw, 48px); margin-block: 8px 14px; } .watch p { font-size: 20px; } .watch .kicker, .watch .note { font-size: 16px; color: var(--soft); }
+.watch .note { margin-top: 14px; }
+.button { display: inline-block; margin-top: 20px; padding: 13px 24px; border-radius: 99px; background: var(--lamp); color: var(--deep); font-weight: 800; text-decoration: none; }
+.idea { padding-block: 56px; background: var(--deep); } .idea > * { max-width: 680px; margin-inline: auto; } .idea p { margin-top: 18px; } .idea .sr + p { margin-top: 0; }
+.idea h2 { margin-top: 44px; font-size: 24px; } .idea > :first-child { margin-top: 0; }
+figure { margin-block: 36px; } figcaption { margin-top: 16px; text-align: center; color: var(--soft); font-size: 16px; }
+.simple { padding: 18px 22px; border-left: 3px solid var(--mark); background: var(--bg); border-radius: 0 12px 12px 0; }
+.sources { padding-left: 20px; font-size: 16px; } .sources li { margin-top: 8px; }
+.rows { display: grid; gap: 14px; } .still span { text-align: center; color: var(--soft); font: 800 14px/1.6 'Be Vietnam Pro', sans-serif; padding-inline: 3px; }
+.still .on { color: var(--lamp); } .still .on svg { --glass: #ffd88a; --edge: #fff3d6; --wire: #c77a1d; --glow: .22; }
+.still .mark { color: var(--mark); } .still .mark svg { --edge: #6fdcbc; } .still .mark.on svg { --glass: #6fdcbc; --edge: #d8fff2; --wire: #1f7f66; }
+ figure .play { margin-inline: auto; } figure .big { font-size: 110px; }
+
+@media (min-width: 800px) {
+  .newest.plain, .watch.plain { grid-template-columns: minmax(0, 760px) !important; }
+  .newest { grid-template-columns: 1.2fr 1fr; gap: 56px; }
+  .watch { grid-template-columns: 1.1fr 1fr; gap: 64px; }
+
+}
