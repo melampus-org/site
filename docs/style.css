@@ -42,6 +42,10 @@ footer { margin-top: auto; padding-block: 28px 36px; background: var(--deep); co
   .reuse { grid-template-columns: repeat(2, 1fr); } .reuse h2 { grid-column: 1 / -1; }
 }
 
+.accounts { padding-block: 48px; background: var(--deep); } .accounts ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.accounts li a { display: block; padding: 12px 20px; border-radius: 99px; border: 1px solid var(--off); text-decoration: none; font-weight: 800; }
+.accounts p { margin-top: 12px; max-width: 62ch; }
+
 .soon { padding-block: 56px; background: var(--deep); } .soon ul { list-style: none; margin: 20px 0 0; padding: 0; } .soon li { display: flex; align-items: center; gap: 20px; padding-block: 14px; border-top: 1px solid var(--off); font-size: 20px; line-height: 1.4; }
 .soon svg { flex: none; width: 26px; overflow: visible; --glass: #5a2230; --edge: #8a4552; --wire: #a5606c; --glow: 0; }
 .soon + .parts { background: none; } .soon + .parts + .reuse { background: var(--deep); }

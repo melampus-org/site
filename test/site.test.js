@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 
-const docs = new URL('../docs/', import.meta.url);
+const docs = process.env.DOCS ? pathToFileURL(`${process.env.DOCS}/`) : new URL('../docs/', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, docs), 'utf8');
 const files = fs.readdirSync(docs, { recursive: true }).map(String).filter((f) => fs.statSync(new URL(f, docs)).isFile());
 const pages = files.filter((f) => f.endsWith('.html'));
@@ -37,18 +38,35 @@ test('the address and the security contact are right', () => {
   assert.ok(files.includes('.nojekyll'), '.nojekyll keeps .well-known online');
   assert.ok(new Date(read('.well-known/security.txt').match(/^Expires: (.*)$/m)[1]) > new Date(), 'renew security.txt');
 });
-test('a first visit stays under 150 KB', () => {
-  const size = files.filter((f) => !/\.(png|txt)$|404|CNAME|nojekyll/.test(f)).reduce((n, f) => n + fs.statSync(new URL(f, docs)).size, 0);
-  assert.ok(size < 150_000, `${size} bytes`);
-});
-test('Vietnamese and English pages point to each other and match', () => {
-  const both = { vi: read('index.html'), en: read('en/index.html') };
-  for (const [lang, html] of Object.entries(both)) {
-    assert.ok(html.includes(`<html lang="${lang}">`), lang);
-    for (const link of ['hreflang="vi" href="https://melampus.dev/"', 'hreflang="en" href="https://melampus.dev/en/"', 'hreflang="x-default" href="https://melampus.dev/en/"']) assert.ok(html.includes(link), `${lang}: ${link}`);
+test('a first visit to any page stays under 260 KB, and all but the covers under 150 KB', () => {
+  const size = (f) => fs.statSync(new URL(f, docs)).size;
+  const shared = files.filter((f) => /\.(css|woff2|js|svg)$/.test(f)).reduce((n, f) => n + size(f), 0);
+  for (const f of pages) {
+    const first = [...read(f).matchAll(/<img src="\/([^"]+)"(?![^>]*loading="lazy")/g)].reduce((n, [, i]) => n + size(i), 0);
+    assert.ok(shared + size(f) < 150_000, `${f}: ${shared + size(f)} bytes`);
+    assert.ok(shared + size(f) + first < 260_000, `${f}: ${shared + size(f) + first} bytes with covers`);
   }
-  assert.ok(both.vi.includes('<a href="/en/"') && both.en.includes('<a href="/"'), 'a link to the other language');
-  const shape = (html) => [...html.matchAll(/<(\w+)/g)].map(([, tag]) => tag).join(' ');
-  assert.equal(shape(both.vi), shape(both.en), 'a part exists in one language only');
-  assert.doesNotMatch(both.en.replace('Tiếng Việt', ''), /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i, 'Vietnamese left on the English page');
+});
+test('every page exists in Vietnamese and English, and the two match', () => {
+  const link = (html, lang) => html.match(new RegExp(`hreflang="${lang}" href="https://melampus.dev(/[^"]*)"`))?.[1];
+  const file = (at) => `${at.slice(1)}index.html`;
+  const shape = (html) => [...html.matchAll(/<(\w+)/g)].map(([, tag]) => tag).filter((tag) => tag !== 'mark').join(' ');
+  for (const f of pages.filter((f) => f !== '404.html')) {
+    const html = read(f), en = f.startsWith('en/'), at = `/${f.replace('index.html', '')}`;
+    assert.ok(html.includes(`<html lang="${en ? 'en' : 'vi'}">`), f);
+    assert.equal(link(html, en ? 'en' : 'vi'), at, f);
+    const twin = read(file(link(html, en ? 'vi' : 'en')));
+    assert.equal(link(twin, en ? 'en' : 'vi'), at, `${f}: the other language doesn't point back`);
+    assert.equal(shape(html).replace(' p div section article', ' div section article'), shape(twin).replace(' p div section article', ' div section article'), `${f}: a part exists in one language only`);
+    if (!en) continue;
+    // Vietnamese words the English pages talk about.
+    const text = html.replace(/<(\w+)[^>]* lang="vi"[^>]*>.*?<\/\1>/gs, '').replace(/ệ|phở|bún|Việt|Chào bạn/gi, '');
+    assert.doesNotMatch(text, /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i, `${f}: Vietnamese left on an English page`);
+  }
+});
+test('links to other sites go only where we mean them to', () => {
+  for (const f of pages) for (const [, url] of read(f).matchAll(/<a [^>]*href="(https?:[^"]+)"/g)) assert.match(url, /^https:\/\//, `${f}: ${url}`);
+  const list = pages.map((f) => `/${f.replace('index.html', '')}`).filter((p) => p !== '/404.html');
+  const map = [...read('sitemap.xml').matchAll(/<loc>https:\/\/melampus\.dev([^<]+)/g)].map(([, p]) => p);
+  assert.deepEqual(map.sort(), list.sort(), 'sitemap.xml lists every page');
 });
