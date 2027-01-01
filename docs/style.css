@@ -47,15 +47,16 @@ footer { margin-top: auto; padding-block: 28px 36px; background: var(--deep); co
 .kicker { color: var(--soft); font-size: 16px; }
 .newest { display: grid; gap: 28px; padding-block: 56px; background: var(--deep); align-items: center; }
 .newest h2 { font-size: clamp(28px, 4vw, 42px); } .newest h2 { margin-block: 8px 12px; }
-.newest h2 a { text-decoration: none; color: var(--ink); }
+.newest h2 a, .cards a { text-decoration: none; color: var(--ink); }
 
- .newest h2 a:hover { color: var(--lamp); }
-
+.cards { padding-block: 56px; } .cards ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 20px; }
+.cards b { display: block; margin-top: 10px; line-height: 1.35; } .cards a:hover b, .newest h2 a:hover { color: var(--lamp); }
+.cards .wide { grid-column: span 2; }
 .accounts { padding-block: 48px; background: var(--deep); } .accounts ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .accounts li a { display: block; padding: 12px 20px; border-radius: 99px; border: 1px solid var(--off); text-decoration: none; font-weight: 800; }
 .accounts p { margin-top: 12px; max-width: 62ch; }
 
-.soon { padding-block: 56px; background: var(--deep); } .soon ul { list-style: none; margin: 20px 0 0; padding: 0; } .soon li { display: flex; align-items: center; gap: 20px; padding-block: 14px; border-top: 1px solid var(--off); font-size: 20px; line-height: 1.4; }
+.soon { padding-block: 56px; background: var(--deep); } .cards + .soon { background: none; } .soon ul { list-style: none; margin: 20px 0 0; padding: 0; } .soon li { display: flex; align-items: center; gap: 20px; padding-block: 14px; border-top: 1px solid var(--off); font-size: 20px; line-height: 1.4; }
 .soon svg { flex: none; width: 26px; overflow: visible; --glass: #5a2230; --edge: #8a4552; --wire: #a5606c; --glow: 0; }
 .soon + .parts { background: none; } .soon + .parts + .reuse { background: var(--deep); }
 
@@ -72,6 +73,8 @@ figure { margin-block: 36px; } figcaption { margin-top: 16px; text-align: center
 .still .on { color: var(--lamp); } .still .on svg { --glass: #ffd88a; --edge: #fff3d6; --wire: #c77a1d; --glow: .22; }
 .still .mark { color: var(--mark); } .still .mark svg { --edge: #6fdcbc; } .still .mark.on svg { --glass: #6fdcbc; --edge: #d8fff2; --wire: #1f7f66; }
  figure .play { margin-inline: auto; } figure .big { font-size: 110px; }
+
+.cards .plain a { display: block; height: 100%; padding: 18px; border: 1px solid var(--off); border-radius: 14px; background: var(--deep); } .cards .plain b { margin-top: 0; }
 
 @media (min-width: 800px) {
   .newest.plain, .watch.plain { grid-template-columns: minmax(0, 760px) !important; }
